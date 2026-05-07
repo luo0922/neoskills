@@ -1,0 +1,7 @@
+# Neolyst Supabase 连接配置
+# 此文件随 skill 发布，包含非敏感的公开配置。
+# 用户凭据（邮箱/密码/token）存放在同目录的 user.json 文件中（本地，不提交）。
+
+supabase_url: "https://neolyst-test.zeabur.app"
+anon_key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyAgCiAgICAicm9sZSI6ICJhbm9uIiwKICAgICJpc3MiOiAic3VwYWJhc2UtZGVtbyIsCiAgICAiaWF0IjogMTY0MTc2OTIwMCwKICAgICJleHAiOiAxNzk5NTM1NjAwCn0.dc_X5iR_VP_qT0zsiyj_I_OZ2T9FtRU2BBNWN8Bu4GE"
+web_url: "http://neolyst-test.opendeip.ai"

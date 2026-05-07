@@ -1,0 +1,49 @@
+report_date:
+  type: string
+  source: market_data
+  description: 报告日期
+  example: 21 Oct 2025
+current_price:
+  type: string
+  source: market_data
+  description: 现价
+  example: '60.40'
+current_price_date:
+  type: string
+  source: market_data
+  description: 现价日期
+  example: 2026 年 01 月 15 日
+market_cap:
+  type: string
+  source: market_data
+  description: 市值
+  example: 22.11bn
+shares_in_issue:
+  type: string
+  source: market_data
+  description: 发行股数
+  example: 365.99mn
+one_year_high:
+  type: string
+  source: market_data
+  description: 52周最高价
+  example: '73.40'
+one_year_low:
+  type: string
+  source: market_data
+  description: 52周最低价
+  example: '20.50'
+data_source:
+  type: string
+  source: market_data
+  description: 资料来源
+  example: 公司公告
+relative_chart:
+  type: image
+  source: market_data
+  description: 相对收益对比图
+recommendation_chart:
+  type: image
+  source: market_data
+  required: false
+  description: 推荐走势/目标价图

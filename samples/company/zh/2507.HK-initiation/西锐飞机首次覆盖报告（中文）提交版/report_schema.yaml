@@ -1,0 +1,273 @@
+ticker:
+  type: string
+  source: report
+  description: 股票代码
+  example: 2507 HK
+  prompt: 封面首页 [Table_Main] 公司名称行中，括号内的股票代码，位于公司中文名或英文名之后
+company_cn:
+  type: string
+  source: report
+  description: 公司中文名
+  example: 西锐飞机
+  prompt: 封面首页 [Table_Main] 公司名称行中，括号前的中文公司名；若同一行同时出现中英文名，取前面的中文部分
+company_en:
+  type: string
+  source: report
+  required: false
+  description: 公司英文名
+  example: cirrus
+  prompt: 封面首页 [Table_Main] 公司名称行中，中文公司名后的英文公司名；若原报告该行没有英文名，则返回空
+title:
+  type: string
+  source: report
+  description: 报告标题
+  example: '首次覆盖：安全、创新与强大生态系统铸就西锐私人航空全球领导者地位
+
+    Safety, Innovation and a Strong Ecosystem Make Cirrus the Global Leader in Private
+    Aviation: Initiation
+
+    '
+  prompt: '封面首页 [Table_Main] 中，模板 {{ title }} 对应的标题合并格，也就是公司名称行下一行的标题区域。提取该标题格中语义上属于标题块的连续非空段落；若包含中文标题、英文标题、副标题或说明语，按原顺序一并保留；若只有中文，则只返回中文。不要把公司名称行、摘要、作者信息或后续正文带入标题
+
+    '
+rating:
+  type: string
+  source: report
+  description: 投资评级
+  example: OUTPERFORM
+  prompt: 封面首页 [Table_Info] 信息表中，“评级”或“Rating”标签右侧或下一格的值。输出原文中的英文 rating code。常见值：OUTPERFORM、NEUTRAL、UNDERPERFORM、NON_RATED
+target_price:
+  type: string
+  source: report
+  description: 目标价
+  example: '86.72'
+  prompt: 封面首页 [Table_Info] 信息表中，“目标价”或“Target Price”标签右侧或下一格的值
+a1_cn:
+  type: string
+  source: report
+  required: true
+  description: 首席分析师中文名
+  example: 杨斌
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下一行第 1 列的人名单元格，中文名通常位于英文名前
+a1_en:
+  type: string
+  source: report
+  required: true
+  description: 首席分析师英文名
+  example: Bin Yang
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下一行第 1 列的人名单元格，提取“SFC:”前的英文分析师姓名；若同一单元格同时有中文名，忽略中文名
+a1_sfc:
+  type: string
+  source: report
+  required: true
+  description: 首席分析师SFC执照号
+  example: BSQ313
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下一行第 1 列的人名单元格，提取“SFC:”后的执照号。格式为
+    3 个大写字母 + 3 位数字
+a1_email:
+  type: string
+  source: report
+  required: true
+  description: 首席分析师邮箱
+  example: harryyang@hfisec.com.hk
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第二行第 1 列的邮箱单元格
+a2_cn:
+  type: string
+  source: report
+  required: false
+  description: 第2分析师中文名
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下一行第 2 列的人名单元格，中文名通常位于英文名前
+a2_en:
+  type: string
+  source: report
+  required: false
+  description: 第2分析师英文名
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下一行第 2 列的人名单元格，提取“SFC:”前的英文分析师姓名；若同一单元格同时有中文名，忽略中文名
+a2_sfc:
+  type: string
+  source: report
+  required: false
+  description: 第2分析师SFC执照号
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下一行第 2 列的人名单元格，提取“SFC:”后的执照号。格式为
+    3 个大写字母 + 3 位数字
+a2_email:
+  type: string
+  source: report
+  required: false
+  description: 第2分析师邮箱
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第二行第 2 列的邮箱单元格
+a3_cn:
+  type: string
+  source: report
+  required: false
+  description: 第3分析师中文名
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下一行第 3 列的人名单元格，中文名通常位于英文名前
+a3_en:
+  type: string
+  source: report
+  required: false
+  description: 第3分析师英文名
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下一行第 3 列的人名单元格，提取“SFC:”前的英文分析师姓名；若同一单元格同时有中文名，忽略中文名
+a3_sfc:
+  type: string
+  source: report
+  required: false
+  description: 第3分析师SFC执照号
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下一行第 3 列的人名单元格，提取“SFC:”后的执照号。格式为
+    3 个大写字母 + 3 位数字
+a3_email:
+  type: string
+  source: report
+  required: false
+  description: 第3分析师邮箱
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第二行第 3 列的邮箱单元格
+a4_cn:
+  type: string
+  source: report
+  required: false
+  description: 第4分析师中文名
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下一行第 4 列的人名单元格，中文名通常位于英文名前
+a4_en:
+  type: string
+  source: report
+  required: false
+  description: 第4分析师英文名
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下一行第 4 列的人名单元格，提取“SFC:”前的英文分析师姓名；若同一单元格同时有中文名，忽略中文名
+a4_sfc:
+  type: string
+  source: report
+  required: false
+  description: 第4分析师SFC执照号
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下一行第 4 列的人名单元格，提取“SFC:”后的执照号。格式为
+    3 个大写字母 + 3 位数字
+a4_email:
+  type: string
+  source: report
+  required: false
+  description: 第4分析师邮箱
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第二行第 4 列的邮箱单元格
+a5_cn:
+  type: string
+  source: report
+  required: false
+  description: 第5分析师中文名
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第三行第 1 列的人名单元格，中文名通常位于英文名前
+a5_en:
+  type: string
+  source: report
+  required: false
+  description: 第5分析师英文名
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第三行第 1 列的人名单元格，提取“SFC:”前的英文分析师姓名；若同一单元格同时有中文名，忽略中文名
+a5_sfc:
+  type: string
+  source: report
+  required: false
+  description: 第5分析师SFC执照号
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第三行第 1 列的人名单元格，提取“SFC:”后的执照号。格式为
+    3 个大写字母 + 3 位数字
+a5_email:
+  type: string
+  source: report
+  required: false
+  description: 第5分析师邮箱
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第四行第 1 列的邮箱单元格
+a6_cn:
+  type: string
+  source: report
+  required: false
+  description: 第6分析师中文名
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第三行第 2 列的人名单元格，中文名通常位于英文名前
+a6_en:
+  type: string
+  source: report
+  required: false
+  description: 第6分析师英文名
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第三行第 2 列的人名单元格，提取“SFC:”前的英文分析师姓名；若同一单元格同时有中文名，忽略中文名
+a6_sfc:
+  type: string
+  source: report
+  required: false
+  description: 第6分析师SFC执照号
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第三行第 2 列的人名单元格，提取“SFC:”后的执照号。格式为
+    3 个大写字母 + 3 位数字
+a6_email:
+  type: string
+  source: report
+  required: false
+  description: 第6分析师邮箱
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第四行第 2 列的邮箱单元格
+a7_cn:
+  type: string
+  source: report
+  required: false
+  description: 第7分析师中文名
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第三行第 3 列的人名单元格，中文名通常位于英文名前
+a7_en:
+  type: string
+  source: report
+  required: false
+  description: 第7分析师英文名
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第三行第 3 列的人名单元格，提取“SFC:”前的英文分析师姓名；若同一单元格同时有中文名，忽略中文名
+a7_sfc:
+  type: string
+  source: report
+  required: false
+  description: 第7分析师SFC执照号
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第三行第 3 列的人名单元格，提取“SFC:”后的执照号。格式为
+    3 个大写字母 + 3 位数字
+a7_email:
+  type: string
+  source: report
+  required: false
+  description: 第7分析师邮箱
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第四行第 3 列的邮箱单元格
+a8_cn:
+  type: string
+  source: report
+  required: false
+  description: 第8分析师中文名
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第三行第 4 列的人名单元格，中文名通常位于英文名前
+a8_en:
+  type: string
+  source: report
+  required: false
+  description: 第8分析师英文名
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第三行第 4 列的人名单元格，提取“SFC:”前的英文分析师姓名；若同一单元格同时有中文名，忽略中文名
+a8_sfc:
+  type: string
+  source: report
+  required: false
+  description: 第8分析师SFC执照号
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第三行第 4 列的人名单元格，提取“SFC:”后的执照号。格式为
+    3 个大写字母 + 3 位数字
+a8_email:
+  type: string
+  source: report
+  required: false
+  description: 第8分析师邮箱
+  prompt: 封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第四行第 4 列的邮箱单元格
+abstract:
+  type: fragment
+  fragment_mode: block
+  source: report
+  description: 报告摘要
+  prompt: '首页右侧的摘要区域，只提取封面页中的完整摘要块，不跨页。不要包含作者表、相对收益图、附录披露页，或后续页面内容
+
+    '
+body:
+  type: fragment
+  fragment_mode: page
+  source: report
+  description: 报告正文
+  prompt: '从封面后的第一页正文开始，到英文摘要页或附录披露页之前结束。正文以整页形式出现：包含正文的页面不会混入封面、摘要、作者表、英文摘要或附录披露；片段的起点和终点都对齐到页边界，即起点是一页的顶部、终点是一页的底部。
+
+    '
+english_summary:
+  type: fragment
+  fragment_mode: block
+  source: report
+  required: false
+  description: 英文摘要
+  prompt: '正文之后、附录披露之前的英文摘要块。提取英文摘要正文，不包含模板已内置的标签文字 “APPENDIX 1” 和 “Summary”；若英文摘要跨多段，按原顺序保留这些连续内容。不要包含正文、附录披露或其他后续页面内容
+
+    '

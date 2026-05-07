@@ -1,0 +1,24 @@
+ticker: "VST"
+company_en: "Vistra"
+title: "AI Power Surge"
+report_date: "04 Jan 2026"
+rating: "OUTPERFORM"
+target_price: "180.00"
+
+current_price: "165.00"
+current_price_date: "Jan 4, 2026"
+market_cap: "60bn"
+shares_in_issue: "365mn"
+one_year_high: "200.00"
+one_year_low: "100.00"
+data_source: "Company"
+
+a1_en: "Bin Yang"
+a1_sfc: "BSQ313"
+a1_email: "bin@hfisec.com.hk"
+
+abstract: "tests/fixtures/fragments/abstract.docx"
+body: "tests/fixtures/fragments/body_with_charts.docx"
+
+relative_chart: "tests/fixtures/test_chart.png"
+recommendation_chart: "tests/fixtures/test_chart.png"

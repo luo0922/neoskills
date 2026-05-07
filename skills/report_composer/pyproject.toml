@@ -1,0 +1,16 @@
+[project]
+name = "skill-report-composer"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "pyyaml>=6.0",
+    "python-docx==1.1.0",
+    "docxtpl>=0.20",
+    "docxcompose>=2.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]

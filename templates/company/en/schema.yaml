@@ -1,0 +1,312 @@
+# === 封面主表格 ===
+
+ticker:
+  type: string
+  source: report
+  description: 股票代码
+  example: 2507 HK
+  prompt: "封面首页 [Table_Main] 公司名称行中，括号内的股票代码，位于公司英文名之后"
+
+company_en:
+  type: string
+  source: report
+  description: 公司英文名
+  example: cirrus
+  prompt: "封面首页 [Table_Main] 公司名称行中，括号前的英文公司名"
+
+title:
+  type: string
+  source: report
+  description: 报告标题
+  example: "Initiation: Cirrus — Leading Global Private Aviation Innovator"
+  prompt: "封面首页 [Table_Main] 中，公司名称行下一行的报告标题，通常是封面最大字号文字"
+
+report_date:
+  type: string
+  source: market_data
+  description: 报告日期
+  example: 21 Oct 2025
+
+rating:
+  type: string
+  source: report
+  description: 投资评级
+  example: OUTPERFORM
+  prompt: "封面首页 [Table_Info] 信息表中，“评级”或“Rating”标签右侧或下一格的值。输出原文中的英文 rating code。常见值：OUTPERFORM、NEUTRAL、UNDERPERFORM、NON_RATED"
+
+target_price:
+  type: string
+  source: report
+  description: 目标价
+  example: “86.72”
+  prompt: “封面首页 [Table_Info] 信息表中，”目标价”或”Target Price”标签右侧或下一格的值”
+
+# === 页眉评级变动 ===
+
+rating_change:
+  type: string
+  source: derived
+  required: false
+  description: 评级变动（中文），由步骤 12a 根据上一次评级和本次评级计算
+  example: 维持优于大市
+  header: true
+
+rating_change_en:
+  type: string
+  source: derived
+  required: false
+  description: 评级变动（英文），由步骤 12a 根据上一次评级和本次评级计算
+  example: Maintain OP
+  header: true
+
+# === 封面右侧嵌套表格 ===
+
+current_price:
+  type: string
+  source: market_data
+  description: 现价
+  example: "60.40"
+
+current_price_date:
+  type: string
+  source: market_data
+  description: 现价日期
+  example: 2026 年 01 月 15 日
+
+market_cap:
+  type: string
+  source: market_data
+  description: 市值
+  example: 22.11bn
+
+shares_in_issue:
+  type: string
+  source: market_data
+  description: 发行股数
+  example: 365.99mn
+
+one_year_high:
+  type: string
+  source: market_data
+  description: 52周最高价
+  example: "73.40"
+
+one_year_low:
+  type: string
+  source: market_data
+  description: 52周最低价
+  example: "20.50"
+
+data_source:
+  type: string
+  source: market_data
+  description: 资料来源
+  example: Company Announcements
+  prompt: "封面首页 [Table_Info] 信息表底部资料来源一行中，位于“资料来源：”或“Source:”后的值，位于封面相对收益图下方"
+
+# === 分析师 ===
+
+a1_en:
+  type: string
+  source: report
+  required: true
+  description: 首席分析师英文名
+  example: Bin Yang
+  prompt: "封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下一行第 1 列的人名单元格，提取“SFC:”前的英文分析师姓名"
+
+a1_sfc:
+  type: string
+  source: report
+  required: true
+  description: 首席分析师SFC执照号
+  example: BSQ313
+  prompt: "封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下一行第 1 列的人名单元格，提取“SFC:”后的执照号。格式为 3 个大写字母 + 3 位数字"
+
+a1_email:
+  type: string
+  source: report
+  required: true
+  description: 首席分析师邮箱
+  example: harryyang@hfisec.com.hk
+  prompt: "封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第二行第 1 列的邮箱单元格"
+
+a2_en:
+  type: string
+  source: report
+  required: false
+  description: 第2分析师英文名
+  prompt: "封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下一行第 2 列的人名单元格，提取“SFC:”前的英文分析师姓名"
+
+a2_sfc:
+  type: string
+  source: report
+  required: false
+  description: 第2分析师SFC执照号
+  prompt: "封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下一行第 2 列的人名单元格，提取“SFC:”后的执照号。格式为 3 个大写字母 + 3 位数字"
+
+a2_email:
+  type: string
+  source: report
+  required: false
+  description: 第2分析师邮箱
+  prompt: "封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第二行第 2 列的邮箱单元格"
+
+a3_en:
+  type: string
+  source: report
+  required: false
+  description: 第3分析师英文名
+  prompt: "封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下一行第 3 列的人名单元格，提取“SFC:”前的英文分析师姓名"
+
+a3_sfc:
+  type: string
+  source: report
+  required: false
+  description: 第3分析师SFC执照号
+  prompt: "封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下一行第 3 列的人名单元格，提取“SFC:”后的执照号。格式为 3 个大写字母 + 3 位数字"
+
+a3_email:
+  type: string
+  source: report
+  required: false
+  description: 第3分析师邮箱
+  prompt: "封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第二行第 3 列的邮箱单元格"
+
+a4_en:
+  type: string
+  source: report
+  required: false
+  description: 第4分析师英文名
+  prompt: "封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下一行第 4 列的人名单元格，提取“SFC:”前的英文分析师姓名"
+
+a4_sfc:
+  type: string
+  source: report
+  required: false
+  description: 第4分析师SFC执照号
+  prompt: "封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下一行第 4 列的人名单元格，提取“SFC:”后的执照号。格式为 3 个大写字母 + 3 位数字"
+
+a4_email:
+  type: string
+  source: report
+  required: false
+  description: 第4分析师邮箱
+  prompt: "封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第二行第 4 列的邮箱单元格"
+
+a5_en:
+  type: string
+  source: report
+  required: false
+  description: 第5分析师英文名
+  prompt: "封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第三行第 1 列的人名单元格，提取“SFC:”前的英文分析师姓名"
+
+a5_sfc:
+  type: string
+  source: report
+  required: false
+  description: 第5分析师SFC执照号
+  prompt: "封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第三行第 1 列的人名单元格，提取“SFC:”后的执照号。格式为 3 个大写字母 + 3 位数字"
+
+a5_email:
+  type: string
+  source: report
+  required: false
+  description: 第5分析师邮箱
+  prompt: "封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第四行第 1 列的邮箱单元格"
+
+a6_en:
+  type: string
+  source: report
+  required: false
+  description: 第6分析师英文名
+  prompt: "封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第三行第 2 列的人名单元格，提取“SFC:”前的英文分析师姓名"
+
+a6_sfc:
+  type: string
+  source: report
+  required: false
+  description: 第6分析师SFC执照号
+  prompt: "封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第三行第 2 列的人名单元格，提取“SFC:”后的执照号。格式为 3 个大写字母 + 3 位数字"
+
+a6_email:
+  type: string
+  source: report
+  required: false
+  description: 第6分析师邮箱
+  prompt: "封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第四行第 2 列的邮箱单元格"
+
+a7_en:
+  type: string
+  source: report
+  required: false
+  description: 第7分析师英文名
+  prompt: "封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第三行第 3 列的人名单元格，提取“SFC:”前的英文分析师姓名"
+
+a7_sfc:
+  type: string
+  source: report
+  required: false
+  description: 第7分析师SFC执照号
+  prompt: "封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第三行第 3 列的人名单元格，提取“SFC:”后的执照号。格式为 3 个大写字母 + 3 位数字"
+
+a7_email:
+  type: string
+  source: report
+  required: false
+  description: 第7分析师邮箱
+  prompt: "封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第四行第 3 列的邮箱单元格"
+
+a8_en:
+  type: string
+  source: report
+  required: false
+  description: 第8分析师英文名
+  prompt: "封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第三行第 4 列的人名单元格，提取“SFC:”前的英文分析师姓名"
+
+a8_sfc:
+  type: string
+  source: report
+  required: false
+  description: 第8分析师SFC执照号
+  prompt: "封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第三行第 4 列的人名单元格，提取“SFC:”后的执照号。格式为 3 个大写字母 + 3 位数字"
+
+a8_email:
+  type: string
+  source: report
+  required: false
+  description: 第8分析师邮箱
+  prompt: "封面首页 [Table_Author] 作者表中，[Table_Author] 标记行下第四行第 4 列的邮箱单元格"
+
+# === 正文内容 ===
+
+abstract:
+  type: fragment
+  source: report
+  description: 报告摘要
+  prompt: |
+    容器：封面主表格（[Table_Main]）中摘要所在单元格（cell 容器，第 0 个顶层表格、行 8、列 1，从 0 计）。
+    inner_before：单元格顶部若有固定提示语，切片时删除（inner_before）。
+    输出摘要正文段落；不包含作者表、相对收益图、附录披露页或后续页面内容。
+
+body:
+  type: fragment
+  source: report
+  description: 报告正文
+  prompt: |
+    容器：封面节结束后到附录披露节之前的 body 段落范围（节容器）。
+    outer_before：封面节最后一段（封面表格所在行或其后紧跟的段落）。
+    outer_after：附录披露节首段（"[Table_APPENDIX]"、"APPENDIX" 或 "IMPORTANT DISCLOSURES" 字样）。
+    不包含封面、作者表、附录或披露内容。
+
+# === 行情图表 ===
+
+relative_chart:
+  type: image
+  source: market_data
+  description: 相对收益对比图
+
+recommendation_chart:
+  type: image
+  source: market_data
+  required: false
+  description: 推荐走势/目标价图

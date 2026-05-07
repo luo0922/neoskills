@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>word2pdf Detail</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #09101a;
+      --panel: rgba(9, 16, 26, 0.84);
+      --panel-2: rgba(18, 24, 37, 0.92);
+      --line: rgba(148, 163, 184, 0.20);
+      --text: #e5eefb;
+      --muted: #8ea3bf;
+      --rose: #fb7185;
+      --cyan: #22d3ee;
+      --amber: #f59e0b;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.30);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: "IBM Plex Sans", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(251,113,133,0.12), transparent 24%),
+        radial-gradient(circle at top right, rgba(34,211,238,0.10), transparent 22%),
+        linear-gradient(180deg, #070d15 0%, #09101a 56%, #050a10 100%);
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148,163,184,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148,163,184,0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+    .wrap { position: relative; max-width: 1260px; margin: 0 auto; padding: 28px 24px 72px; }
+    .topbar, .links { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .topbar { justify-content: space-between; margin-bottom: 24px; }
+    .tag, .links a {
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      padding: 10px 14px;
+      text-decoration: none;
+      color: var(--muted);
+      background: rgba(255,255,255,0.03);
+      font-size: 13px;
+    }
+    .hero, .section, .card {
+      background: linear-gradient(145deg, rgba(18, 24, 37, 0.92), rgba(9, 16, 26, 0.84));
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+    }
+    .hero { padding: 34px; margin-bottom: 24px; }
+    h1 { margin: 0 0 10px; font-size: clamp(34px, 5vw, 56px); letter-spacing: -0.05em; line-height: 1.02; }
+    p, .muted { color: var(--muted); line-height: 1.74; }
+    .grid, .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .metric, .mini {
+      border-radius: 20px;
+      padding: 18px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(148,163,184,0.14);
+    }
+    .metric strong, .mini strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .section { padding: 24px; margin-bottom: 24px; }
+    h2 { margin: 0 0 10px; font-size: 24px; letter-spacing: -0.04em; }
+    svg { width: 100%; height: auto; display: block; }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
+    .card { padding: 24px; }
+    ul { margin: 12px 0 0; padding-left: 18px; color: var(--muted); line-height: 1.84; }
+    code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+    }
+    .footer { color: var(--muted); text-align: center; font-size: 13px; }
+    @media (max-width: 980px) {
+      .grid, .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="tag">detail / word2pdf</div>
+      <div class="links">
+        <a href="./neoskills-architecture-detail-index.html">返回索引</a>
+        <a href="./neoskills-architecture.html">返回整体总览</a>
+      </div>
+    </div>
+
+    <section class="hero">
+      <h1>word2pdf 细节页</h1>
+      <p>这是整条链路里最窄的一个模块。它不关心业务字段，也不关心模板结构。它只接收一个已经生成好的 Word 文件，调用远程服务 <code>POST /api/convert-pdf</code>，把返回结果保存为 PDF。</p>
+      <div class="grid">
+        <div class="metric"><strong>输入</strong><span><code>input.docx</code>、<code>output.pdf</code>、远程 host</span></div>
+        <div class="metric"><strong>输出</strong><span>本地 PDF 文件</span></div>
+        <div class="metric"><strong>边界</strong><span>不编辑 Word，不解析 schema，不参与数据库写入</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>局部流程图</h2>
+      <p class="muted">这里没有复杂业务逻辑，主要是本地文件和远程 HTTP 服务之间的来回。问题点大多集中在路径、网络和远程返回值。</p>
+      <svg viewBox="0 0 1180 420" aria-label="word2pdf flow">
+        <g stroke="rgba(148,163,184,0.26)" stroke-width="3" fill="none">
+          <path d="M168 120 H332"/>
+          <path d="M458 120 H622"/>
+          <path d="M748 120 H912"/>
+        </g>
+        <g font-family="IBM Plex Sans, sans-serif">
+          <g transform="translate(56 72)">
+            <rect width="112" height="96" rx="24" fill="rgba(34,211,238,0.12)" stroke="rgba(34,211,238,0.30)"/>
+            <text x="56" y="34" fill="#fff" font-size="17" font-weight="600" text-anchor="middle">本地 docx</text>
+            <text x="56" y="58" fill="#8ea3bf" font-size="12" text-anchor="middle">report_composer</text>
+            <text x="56" y="76" fill="#8ea3bf" font-size="12" text-anchor="middle">产物输入</text>
+          </g>
+          <g transform="translate(332 60)">
+            <rect width="126" height="120" rx="24" fill="rgba(251,113,133,0.10)" stroke="rgba(251,113,133,0.30)"/>
+            <text x="63" y="34" fill="#fff" font-size="17" font-weight="600" text-anchor="middle">HTTP convert</text>
+            <text x="63" y="58" fill="#8ea3bf" font-size="12" text-anchor="middle">POST /api/convert-pdf</text>
+            <text x="63" y="76" fill="#8ea3bf" font-size="12" text-anchor="middle">remote host</text>
+          </g>
+          <g transform="translate(622 60)">
+            <rect width="126" height="120" rx="24" fill="rgba(245,158,11,0.10)" stroke="rgba(245,158,11,0.30)"/>
+            <text x="63" y="34" fill="#fff" font-size="17" font-weight="600" text-anchor="middle">save PDF</text>
+            <text x="63" y="58" fill="#8ea3bf" font-size="12" text-anchor="middle">output path</text>
+            <text x="63" y="76" fill="#8ea3bf" font-size="12" text-anchor="middle">本地落盘</text>
+          </g>
+          <g transform="translate(912 60)">
+            <rect width="184" height="120" rx="24" fill="rgba(34,211,238,0.12)" stroke="rgba(34,211,238,0.30)"/>
+            <text x="92" y="34" fill="#fff" font-size="17" font-weight="600" text-anchor="middle">final.pdf</text>
+            <text x="92" y="58" fill="#8ea3bf" font-size="12" text-anchor="middle">供 neolyst 上传</text>
+            <text x="92" y="76" fill="#8ea3bf" font-size="12" text-anchor="middle">供用户本地查看</text>
+          </g>
+          <g transform="translate(332 236)">
+            <rect width="764" height="112" rx="24" fill="rgba(251,113,133,0.08)" stroke="rgba(251,113,133,0.18)"/>
+            <text x="382" y="34" fill="#fff" font-size="17" font-weight="600" text-anchor="middle">失败一般发生在三段</text>
+            <text x="382" y="58" fill="#8ea3bf" font-size="12" text-anchor="middle">输入 docx 不存在或不可读</text>
+            <text x="382" y="78" fill="#8ea3bf" font-size="12" text-anchor="middle">远程服务返回非 200、超时或错误消息</text>
+            <text x="382" y="98" fill="#8ea3bf" font-size="12" text-anchor="middle">本地 output.pdf 无法写入</text>
+          </g>
+        </g>
+      </svg>
+    </section>
+
+    <section class="cards">
+      <article class="card">
+        <h2>它为什么保持这么窄</h2>
+        <ul>
+          <li>这样网络问题就不会和模板问题、字段问题混在一起。</li>
+          <li>如果 PDF 转失败，可以直接先检查 docx 是否已正确生成。</li>
+          <li>如果 docx 正常，问题几乎一定落在 HTTP 服务或输出路径上。</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>最常见失败</h2>
+        <ul>
+          <li>输入 docx 路径错误。</li>
+          <li>远程服务短时不可用，返回状态码错误或超时。</li>
+          <li>服务返回内容不是合法 PDF。</li>
+          <li>输出目录不存在或不可写。</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>和上下游的交接</h2>
+        <ul>
+          <li>上游是 <code>report_composer</code>，它给出 final docx。</li>
+          <li>下游是 <code>neolyst</code>，它需要上传 final pdf。</li>
+          <li>所以这个模块只要失败，提交阶段就没有 PDF 可传。</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>排查顺序</h2>
+        <ul>
+          <li>先确认 final docx 是否存在。</li>
+          <li>再确认远程 host 是否可访问。</li>
+          <li>最后确认 output.pdf 路径是否可写。</li>
+        </ul>
+      </article>
+    </section>
+
+    <p class="footer">一句话记忆：word2pdf 不是文档理解模块，它只是一个远程转换器。</p>
+  </div>
+</body>
+</html>

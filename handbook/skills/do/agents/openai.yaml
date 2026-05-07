@@ -1,0 +1,7 @@
+interface:
+  display_name: "Do"
+  short_description: "选择 spec 并自动执行"
+  default_prompt: "使用 $do 选择已保存的 spec，并在执行 session 中自动推进。"
+
+policy:
+  allow_implicit_invocation: false

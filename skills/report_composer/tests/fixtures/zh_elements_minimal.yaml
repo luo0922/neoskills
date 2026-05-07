@@ -1,0 +1,36 @@
+# Minimal valid elements.yaml for the zh template.
+# All required fields filled, two analyst groups present (a1, a2 only),
+# the rest absent (so guards drop them).
+
+ticker: "3393.HK"
+company_cn: "威胜控股"
+company_en: "Wasion Holdings"
+title: "首次覆盖：配网投资与AI算力双轮驱动"
+report_date: "21 Oct 2025"
+rating: "OUTPERFORM"
+target_price: "40.94"
+
+current_price: "33.50"
+current_price_date: "2026年01月15日"
+market_cap: "12.26bn"
+shares_in_issue: "365.99mn"
+one_year_high: "45.20"
+one_year_low: "20.50"
+data_source: "公司公告"
+
+a1_cn: "杨斌"
+a1_en: "Bin Yang"
+a1_sfc: "BSQ313"
+a1_email: "harryyang@hfisec.com.hk"
+
+a2_cn: "李明"
+a2_en: "Ming Li"
+a2_sfc: "ABC123"
+a2_email: "mingli@hfisec.com.hk"
+
+abstract: "tests/fixtures/fragments/abstract.docx"
+body: "tests/fixtures/fragments/body.docx"
+english_summary: "tests/fixtures/fragments/english_summary.docx"
+
+relative_chart: "tests/fixtures/test_chart.png"
+recommendation_chart: "tests/fixtures/test_chart.png"

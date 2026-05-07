@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>market_refresh Detail</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a1018;
+      --panel: rgba(10, 16, 24, 0.84);
+      --panel-2: rgba(17, 24, 39, 0.92);
+      --line: rgba(148, 163, 184, 0.20);
+      --text: #edf3ff;
+      --muted: #95a7c3;
+      --cyan: #22d3ee;
+      --green: #4ade80;
+      --amber: #f59e0b;
+      --rose: #fb7185;
+      --violet: #8b5cf6;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.34);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: "IBM Plex Sans", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(34,211,238,0.15), transparent 26%),
+        radial-gradient(circle at 88% 12%, rgba(251,113,133,0.12), transparent 24%),
+        linear-gradient(180deg, #080f17 0%, #0a1018 52%, #060b11 100%);
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148,163,184,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148,163,184,0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+    .wrap { position: relative; max-width: 1380px; margin: 0 auto; padding: 28px 24px 72px; }
+    .topbar, .links { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .topbar { justify-content: space-between; margin-bottom: 24px; }
+    .tag, .links a {
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      padding: 10px 14px;
+      text-decoration: none;
+      color: var(--muted);
+      background: rgba(255,255,255,0.03);
+      font-size: 13px;
+    }
+    .hero, .section, .card {
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.92), rgba(10, 16, 24, 0.86));
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+    }
+    .hero { padding: 34px; margin-bottom: 24px; position: relative; overflow: hidden; }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -90px;
+      top: -70px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(251,113,133,0.16), transparent 70%);
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(34px, 5vw, 58px); letter-spacing: -0.05em; line-height: 1.02; }
+    p, .muted { color: var(--muted); line-height: 1.74; }
+    .grid, .cards, .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .metric, .mini, .issue {
+      border-radius: 20px;
+      padding: 18px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(148,163,184,0.14);
+    }
+    .metric strong, .mini strong, .issue strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .section { padding: 24px; margin-bottom: 24px; }
+    h2 { margin: 0 0 10px; font-size: 24px; letter-spacing: -0.04em; }
+    svg { width: 100%; height: auto; display: block; }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
+    .card { padding: 24px; }
+    ul { margin: 12px 0 0; padding-left: 18px; color: var(--muted); line-height: 1.84; }
+    code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+    }
+    .issue {
+      border-color: rgba(251,113,133,0.28);
+      background: linear-gradient(135deg, rgba(251,113,133,0.10), rgba(34,211,238,0.04));
+    }
+    .issue strong { color: #ffd0d9; }
+    .footer { color: var(--muted); text-align: center; font-size: 13px; }
+    @media (max-width: 980px) {
+      .grid, .cards, .mini-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="tag">detail / market_refresh</div>
+      <div class="links">
+        <a href="./neoskills-architecture-detail-index.html">返回索引</a>
+        <a href="./neoskills-architecture.html">返回整体总览</a>
+      </div>
+    </div>
+
+    <section class="hero">
+      <h1>market_refresh 细节页</h1>
+      <p>这个模块只处理 <code>source: market_data</code>。它接收 ticker、market schema 子集和历史推荐数据，产出价格类字段和两张图。它依赖 yfinance，因此会同时受到 ticker 格式和外部限流的影响。</p>
+      <div class="grid">
+        <div class="metric"><strong>输入</strong><span><code>ticker</code>、market schema、history JSON、输出目录</span></div>
+        <div class="metric"><strong>输出</strong><span><code>current_price</code>、<code>market_cap</code>、<code>relative_chart</code>、<code>recommendation_chart</code></span></div>
+        <div class="metric"><strong>关键入口</strong><span><code>ticker</code> 是否先规范化为 Yahoo Finance 可识别的 symbol</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>局部流程图</h2>
+      <p class="muted">这张图把关键细节拆开了：ticker 先进入规范化，再识别市场，再选择基准，再请求 yfinance。文本字段和图片字段从同一个快照链路向下分叉。</p>
+      <svg viewBox="0 0 1320 820" aria-label="market_refresh flow">
+        <g stroke="rgba(148,163,184,0.26)" stroke-width="3" fill="none">
+          <path d="M150 130 H292"/>
+          <path d="M408 130 H550"/>
+          <path d="M666 130 H808"/>
+          <path d="M924 130 H1066"/>
+          <path d="M1142 130 V250"/>
+          <path d="M1142 330 V450"/>
+          <path d="M1066 490 H840"/>
+          <path d="M808 490 H582"/>
+          <path d="M550 490 H324"/>
+          <path d="M1142 330 H1240"/>
+          <path d="M1142 460 H1240"/>
+          <path d="M550 130 V290"/>
+          <path d="M550 332 H860"/>
+        </g>
+        <g font-family="IBM Plex Sans, sans-serif">
+          <g transform="translate(44 86)">
+            <rect width="106" height="88" rx="22" fill="rgba(34,211,238,0.12)" stroke="rgba(34,211,238,0.30)"/>
+            <text x="53" y="34" fill="#fff" font-size="18" font-weight="600" text-anchor="middle">输入</text>
+            <text x="53" y="58" fill="#8ea3bf" font-size="12" text-anchor="middle">ticker</text>
+          </g>
+          <g transform="translate(292 74)">
+            <rect width="116" height="112" rx="24" fill="rgba(245,158,11,0.10)" stroke="rgba(245,158,11,0.30)"/>
+            <text x="58" y="32" fill="#fff" font-size="17" font-weight="600" text-anchor="middle">normalize</text>
+            <text x="58" y="56" fill="#8ea3bf" font-size="12" text-anchor="middle">展示形态</text>
+            <text x="58" y="74" fill="#8ea3bf" font-size="12" text-anchor="middle">→ 接口形态</text>
+            <text x="58" y="92" fill="#8ea3bf" font-size="12" text-anchor="middle">2507 HK → 2507.HK</text>
+          </g>
+          <g transform="translate(550 74)">
+            <rect width="116" height="112" rx="24" fill="rgba(74,222,128,0.10)" stroke="rgba(74,222,128,0.28)"/>
+            <text x="58" y="32" fill="#fff" font-size="17" font-weight="600" text-anchor="middle">detect_market</text>
+            <text x="58" y="56" fill="#8ea3bf" font-size="12" text-anchor="middle">hk / us / cn</text>
+            <text x="58" y="74" fill="#8ea3bf" font-size="12" text-anchor="middle">选择 benchmark</text>
+          </g>
+          <g transform="translate(808 74)">
+            <rect width="116" height="112" rx="24" fill="rgba(139,92,246,0.10)" stroke="rgba(139,92,246,0.30)"/>
+            <text x="58" y="32" fill="#fff" font-size="17" font-weight="600" text-anchor="middle">benchmark</text>
+            <text x="58" y="56" fill="#8ea3bf" font-size="12" text-anchor="middle">hk → ^HSI</text>
+            <text x="58" y="74" fill="#8ea3bf" font-size="12" text-anchor="middle">us → ^GSPC</text>
+          </g>
+          <g transform="translate(1066 74)">
+            <rect width="152" height="112" rx="24" fill="rgba(34,211,238,0.12)" stroke="rgba(34,211,238,0.30)"/>
+            <text x="76" y="32" fill="#fff" font-size="17" font-weight="600" text-anchor="middle">yfinance</text>
+            <text x="76" y="56" fill="#8ea3bf" font-size="12" text-anchor="middle">fetch_snapshot</text>
+            <text x="76" y="74" fill="#8ea3bf" font-size="12" text-anchor="middle">fetch_history</text>
+            <text x="76" y="92" fill="#8ea3bf" font-size="12" text-anchor="middle">外部依赖</text>
+          </g>
+          <g transform="translate(1066 250)">
+            <rect width="152" height="80" rx="24" fill="rgba(74,222,128,0.10)" stroke="rgba(74,222,128,0.28)"/>
+            <text x="76" y="32" fill="#fff" font-size="16" font-weight="600" text-anchor="middle">文本字段分支</text>
+            <text x="76" y="56" fill="#8ea3bf" font-size="12" text-anchor="middle">price / cap / shares / dates</text>
+          </g>
+          <g transform="translate(1066 450)">
+            <rect width="152" height="90" rx="24" fill="rgba(74,222,128,0.10)" stroke="rgba(74,222,128,0.28)"/>
+            <text x="76" y="32" fill="#fff" font-size="16" font-weight="600" text-anchor="middle">图片字段分支</text>
+            <text x="76" y="56" fill="#8ea3bf" font-size="12" text-anchor="middle">relative_chart</text>
+            <text x="76" y="74" fill="#8ea3bf" font-size="12" text-anchor="middle">recommendation_chart</text>
+          </g>
+          <g transform="translate(840 450)">
+            <rect width="226" height="90" rx="24" fill="rgba(245,158,11,0.10)" stroke="rgba(245,158,11,0.30)"/>
+            <text x="113" y="32" fill="#fff" font-size="16" font-weight="600" text-anchor="middle">history normalize</text>
+            <text x="113" y="56" fill="#8ea3bf" font-size="12" text-anchor="middle">历史推荐 date / rating / price / target</text>
+            <text x="113" y="74" fill="#8ea3bf" font-size="12" text-anchor="middle">同时准备 1Y 与 3Y 行情</text>
+          </g>
+          <g transform="translate(582 450)">
+            <rect width="258" height="90" rx="24" fill="rgba(34,211,238,0.12)" stroke="rgba(34,211,238,0.30)"/>
+            <text x="129" y="32" fill="#fff" font-size="16" font-weight="600" text-anchor="middle">format by example</text>
+            <text x="129" y="56" fill="#8ea3bf" font-size="12" text-anchor="middle">数字格式、日期格式、bn / mn 单位</text>
+            <text x="129" y="74" fill="#8ea3bf" font-size="12" text-anchor="middle">结果直接可写入模板</text>
+          </g>
+          <g transform="translate(324 450)">
+            <rect width="258" height="90" rx="24" fill="rgba(34,211,238,0.12)" stroke="rgba(34,211,238,0.30)"/>
+            <text x="129" y="32" fill="#fff" font-size="16" font-weight="600" text-anchor="middle">results / issues</text>
+            <text x="129" y="56" fill="#8ea3bf" font-size="12" text-anchor="middle">成功字段进 results</text>
+            <text x="129" y="74" fill="#8ea3bf" font-size="12" text-anchor="middle">失败项进 issues</text>
+          </g>
+          <g transform="translate(550 254)">
+            <rect width="316" height="112" rx="24" fill="rgba(251,113,133,0.10)" stroke="rgba(251,113,133,0.30)"/>
+            <text x="158" y="32" fill="#fff" font-size="17" font-weight="600" text-anchor="middle">关键转换节点</text>
+            <text x="158" y="56" fill="#8ea3bf" font-size="12" text-anchor="middle">ticker 规范化决定后续请求打到哪个 Yahoo Finance symbol</text>
+            <text x="158" y="76" fill="#8ea3bf" font-size="12" text-anchor="middle">请求组织方式决定同一轮刷新会向外部数据源发起多少次调用</text>
+          </g>
+        </g>
+      </svg>
+    </section>
+
+    <section class="section">
+      <h2>为什么一定要做 ticker 规范化</h2>
+      <div class="mini-grid">
+        <div class="mini">
+          <strong>展示形态</strong>
+          <span>人和报告里常写 <code>2507 HK</code>、<code>BE US</code> 这种带市场后缀的展示形式。</span>
+        </div>
+        <div class="mini">
+          <strong>接口形态</strong>
+          <span>yfinance 识别的是 <code>2507.HK</code>、<code>BE</code> 这类 Yahoo Finance symbol 形式。</span>
+        </div>
+        <div class="mini">
+          <strong>规范化目的</strong>
+          <span>把“人看得懂”的展示值，转成“接口认得出”的 symbol，避免一开始就查错市场代码。</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="cards">
+      <article class="card">
+        <h2>文本字段链路</h2>
+        <ul>
+          <li><code>fetch_snapshot()</code> 先拿当前价格、日期、市值、股本、52 周高低点。</li>
+          <li>每个字段再按 schema 的 <code>example</code> 做格式化。</li>
+          <li><code>data_source</code> 固定写 <code>Yahoo Finance</code>。</li>
+          <li>如果 snapshot 缺某个数字字段，该字段会进 <code>issues</code>。</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>图片字段链路</h2>
+        <ul>
+          <li><code>relative_chart</code> 需要股票 1 年历史 + 基准指数 1 年历史。</li>
+          <li><code>recommendation_chart</code> 需要股票 3 年历史 + 历史推荐列表。</li>
+          <li>市场识别决定用哪个 benchmark：港股是 <code>^HSI</code>。</li>
+          <li>只要行情不足、推荐记录格式不对、输出路径不可写，都可能转成字段级 issue。</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>最值得关注的两层机制</h2>
+        <div class="issue">
+          <strong>第一层：symbol 识别</strong>
+          <span>展示值和接口值不是同一种口径。只有先做规范化，外部数据源才能识别正确 symbol。</span>
+        </div>
+        <div class="issue" style="margin-top: 12px;">
+          <strong>第二层：请求组织</strong>
+          <span>同一轮里快照、个股 history、benchmark history、3Y history 都可能访问外部数据源，因此缓存和按需拉取很重要。</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>实现里建议具备的保护机制</h2>
+        <ul>
+          <li>先把展示形态 ticker 转成 Yahoo Finance 可识别的 symbol。</li>
+          <li>text-only schema 不必无条件拉历史行情。</li>
+          <li>同进程内相同 ticker / 相同周期的 history 请求应优先复用。</li>
+          <li>字段级失败应进入 <code>issues</code>，而不是让整次流程失去可定位性。</li>
+        </ul>
+      </article>
+    </section>
+
+    <p class="footer">一句话定位：market_refresh 的核心不是“画图”，而是先把 ticker 和行情请求组织好，再把快照与历史数据稳定转换成模板字段。</p>
+  </div>
+</body>
+</html>

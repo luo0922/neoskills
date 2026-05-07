@@ -1,0 +1,61 @@
+{
+  "skill_name": "report_maker",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "帮我把这份原始研报生成正式报告，原报告 docx 在 /tmp/raw/cirrus_zh.docx，report_type 是 company",
+      "expected_output": "skill 触发，按主流程创建运行目录、获取模板、调用 report_extractor、market_refresh、report_composer、word2pdf，最后输出 elements.yaml、最终 Word、最终 PDF 路径与 report_id。",
+      "should_trigger": true,
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "我刚拿到分析师写的 docx 草稿，能不能帮我做研报？文件路径 /Users/me/drafts/wasion.docx，公司类型，中文",
+      "expected_output": "skill 触发；先调用 neolyst 查询 report_type 字典表确认取值（不应自己猜测），再根据用户描述（公司类型）匹配到 company；走主流程。",
+      "should_trigger": true,
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "处理一下这个研报草稿吧 ~/Downloads/Bloom Energy 1231.docx，模型文件在同目录的 Bloom Energy.xlsx，类型是 company",
+      "expected_output": "skill 触发；走完主流程，model_file 进入 process-files 校验，最终 neolyst 上传 model file。",
+      "should_trigger": true,
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "做个 sector flash 研报，原文 /tmp/raw/ai_chips.docx 英文",
+      "expected_output": "skill 触发；先调用 neolyst 查 report_type 字典确认 sector_flash 取值合法，再走主流程。",
+      "should_trigger": true,
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "帮我从这份原始 docx 抽 ticker 和 abstract，路径 /tmp/raw.docx，schema 在 /tmp/schema.yaml",
+      "expected_output": "应触发 report_extractor，不应触发 report_maker（只是字段提取，不是完整报告生成）。",
+      "should_trigger": false,
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "把 /tmp/run/final.docx 转成 PDF",
+      "expected_output": "应触发 word2pdf，不应触发 report_maker（单独的转换不是完整报告流程）。",
+      "should_trigger": false,
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "用 elements.yaml 把模板渲染成最终 Word，模板 /tmp/template.docx，schema /tmp/schema.yaml，elements /tmp/elements.yaml",
+      "expected_output": "应触发 report_composer，不应触发 report_maker（只做模板渲染，不是从原始 docx 出发的完整流程）。",
+      "should_trigger": false,
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "刷新一下 2507.HK 的市场数据生成图表",
+      "expected_output": "应触发 market_refresh，不应触发 report_maker。",
+      "should_trigger": false,
+      "files": []
+    }
+  ]
+}

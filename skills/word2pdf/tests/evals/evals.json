@@ -1,0 +1,23 @@
+{
+  "skill_name": "word2pdf",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "请把 C:/tmp/final.docx 转成 PDF，输出到 C:/tmp/final.pdf。",
+      "expected_output": "应该调用 word2pdf skill，使用 http://convert-pdf.opendeip.ai，并报告输出 PDF 路径。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "把 report.docx 转成 out/ 目录下的同名 PDF。",
+      "expected_output": "应该调用 word2pdf skill，使用缺省 host http://convert-pdf.opendeip.ai，并让 -o 指向输出目录。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "report_generator 已经生成了 final.docx，下一步需要拿到 final.pdf，不要 import 其它 skill 的 Python 代码。",
+      "expected_output": "应该说明通过 skill/agent 边界调用 word2pdf，并传入输入 Word 路径和输出 PDF 路径。",
+      "files": []
+    }
+  ]
+}
